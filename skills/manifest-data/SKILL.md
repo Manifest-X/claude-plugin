@@ -103,5 +103,5 @@ When the user wants to add a *new* source (not edit existing):
 ## Further reading
 
 If the recipe above doesn't cover the situation, consult:
-- Local Data (covers file sources, API sources, environment variables, `$query` operators, `$route`, array methods): https://manifestx.dev/docs/core-plugins/local-data
-- Markdown (rendering markdown files referenced from data fields): https://manifestx.dev/docs/core-plugins/markdown
+- Local Data (covers file sources, API sources, environment variables, `$query` operators, `$route`, array methods): https://manifestx.dev/docs/framework/core-plugins/local-data
+- Markdown (rendering markdown files referenced from data fields): https://manifestx.dev/docs/framework/core-plugins/markdown
