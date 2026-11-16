@@ -198,7 +198,10 @@ or build your own upload.
    the tools that change a live site (`manifest_publish`,
    `manifest_publish_files`, `manifest_promote`, `manifest_rollback`,
    `manifest_set_subdomain`, `manifest_remove_domain`) act only on the project
-   the call names. If a tool answers `needs_project`, follow its
+   the call names. Don't rely on `manifest_select_project`: that choice is
+   shared by every window on the account, so another chat can change it.
+   Check the `project` field (name and id) in each result before trusting it.
+   If a tool answers `needs_project`, follow its
    `how_to_proceed`; ask by project name only when two or more genuinely fit. A new site gets a new project (`manifest_init`,
    see **manifest-setup**), never a publish over an existing one. Name the site
    you're acting on as you do it.
