@@ -70,7 +70,7 @@ For forms that drive the page (filters, settings, search), bind values with `x-m
 </form>
 ```
 
-For searching a data source, see https://manifestx.dev/docs/framework/core-plugins/local-data#search-query (and the **manifest-data** skill).
+For searching a data source, see https://manifestx.dev/docs/framework/core-modules/local-data#search-query (and the **manifest-data** skill).
 
 ### 5. Validate natively
 
@@ -82,12 +82,12 @@ Manifest rings a field in the negative color once the visitor has touched it or 
 
 A contact, signup or quote form sends; a search, filter or settings form usually doesn't. Every field that should be sent needs a `name`. Pick the backend by what the form is for, asking if it isn't clear. Manifest has first-party options for each:
 
-- **Sign-in or account forms** → the **Auth** plugin (Appwrite). `$auth` handles magic links, email or phone codes, OAuth and guest sessions; there is no separate sign-up form, since a new visitor gets an account on first sign-in. Use **manifest-appwrite**. Docs: https://manifestx.dev/docs/framework/appwrite-plugins/users
-- **Entries the app reads back** (comments, orders, profiles, a list users add to) → the **Cloud Data** plugin (Appwrite). A registered table's `$x.<table>.$create({ ... })` writes a row, scoped to the user or team when configured; file inputs upload to a storage bucket with `$x.<bucket>.$create(file)`. Bind the fields with `x-model` and call it on submit. The table needs Create permission in Appwrite, or `$create()` fails. Use **manifest-appwrite**. Docs: https://manifestx.dev/docs/framework/appwrite-plugins/databases and https://manifestx.dev/docs/framework/appwrite-plugins/storage
-- **Messages someone should receive** (contact, enquiry, quote) on a Manifest-hosted project (published or to be published on Manifest; see **Hosting** in the Manifest project block in the project's instructions file (CLAUDE.md or AGENTS.md)) → Manifest's hosted forms. Use the connector tool `manifest_setup_forms` to set them up (the project owner or an admin can). Follow its message: it gives the endpoint, the reserved fields and the next step. The endpoint accepts text fields only, no file uploads. Docs: https://manifestx.dev/docs/framework/core-plugins/submissions
+- **Sign-in or account forms** → the **Auth** module (Appwrite). `$auth` handles magic links, email or phone codes, OAuth and guest sessions; there is no separate sign-up form, since a new visitor gets an account on first sign-in. Use **manifest-appwrite**. Docs: https://manifestx.dev/docs/framework/appwrite-modules/users
+- **Entries the app reads back** (comments, orders, profiles, a list users add to) → the **Cloud Data** module (Appwrite). A registered table's `$x.<table>.$create({ ... })` writes a row, scoped to the user or team when configured; file inputs upload to a storage bucket with `$x.<bucket>.$create(file)`. Bind the fields with `x-model` and call it on submit. The table needs Create permission in Appwrite, or `$create()` fails. Use **manifest-appwrite**. Docs: https://manifestx.dev/docs/framework/appwrite-modules/databases and https://manifestx.dev/docs/framework/appwrite-modules/storage
+- **Messages someone should receive** (contact, enquiry, quote) on a Manifest-hosted project (published or to be published on Manifest; see **Hosting** in the Manifest project block in the project's instructions file (CLAUDE.md or AGENTS.md)) → Manifest's hosted forms. Use the connector tool `manifest_setup_forms` to set them up (the project owner or an admin can). Follow its message: it gives the endpoint, the reserved fields and the next step. The endpoint accepts text fields only, no file uploads. Docs: https://manifestx.dev/docs/framework/core-modules/submissions
 - **A form service or the user's own API** → put its URL in the form's `action`.
 
-The last two post to an endpoint URL. For those, keep `action` and `method="post"` on the form so it works without script. To stay on the page after sending, add `x-submit` (Submissions plugin, loads on first use). It sends only once native validation passes, sets `data-state="sending" | "sent" | "error"` on the form and fires `submit:sent` / `submit:error`. It renders nothing and doesn't clear the fields, so write the messages yourself and reset in the handler:
+The last two post to an endpoint URL. For those, keep `action` and `method="post"` on the form so it works without script. To stay on the page after sending, add `x-submit` (Submissions module, loads on first use). It sends only once native validation passes, sets `data-state="sending" | "sent" | "error"` on the form and fires `submit:sent` / `submit:error`. It renders nothing and doesn't clear the fields, so write the messages yourself and reset in the handler:
 
 ```html
 <form x-submit action="…" method="post" class="contact" x-data @submit:sent="$el.reset()">
@@ -120,7 +120,7 @@ Write messages in the project's voice; never show raw error codes to visitors.
 - **Don't write custom CSS** for colors, sizes or borders that a utility class or theme variable covers.
 - **Don't duplicate native validation in script.** Reach for `type`, `pattern` and `minlength` first.
 - **Don't hand-write `fetch()`** with `@submit.prevent` to send a form when `x-submit` or a Cloud Data `$create` covers it.
-- **Don't put passwords or payment details in a form you build.** Sign-in uses manifest-appwrite; payments use the Payments plugin.
+- **Don't put passwords or payment details in a form you build.** Sign-in uses manifest-appwrite; payments use the Payments module.
 
 ## Further reading
 
@@ -136,6 +136,6 @@ Write messages in the project's voice; never show raw error codes to visitors.
 - Date pickers: https://manifestx.dev/docs/framework/elements/date-pickers
 - Color pickers: https://manifestx.dev/docs/framework/elements/color-pickers
 - Ranges: https://manifestx.dev/docs/framework/elements/ranges
-- Submissions (`x-submit`, no-JS confirmation, hosted forms): https://manifestx.dev/docs/framework/core-plugins/submissions
-- Auth: https://manifestx.dev/docs/framework/appwrite-plugins/auth
-- Cloud Data: https://manifestx.dev/docs/framework/appwrite-plugins/cloud-data
+- Submissions (`x-submit`, no-JS confirmation, hosted forms): https://manifestx.dev/docs/framework/core-modules/submissions
+- Auth: https://manifestx.dev/docs/framework/appwrite-modules/auth
+- Cloud Data: https://manifestx.dev/docs/framework/appwrite-modules/cloud-data

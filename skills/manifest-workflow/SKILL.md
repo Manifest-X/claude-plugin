@@ -37,7 +37,7 @@ to review" = staging, "take it live" = publish, "pull the latest" = sync,
 | `/mnfst:publish` | Take it live. |
 | `/mnfst:status` | Plain-English summary of where things stand. |
 
-From the Manifest plugin the commands carry the `manifest:` prefix. In Claude
+From the Manifest plugin the commands carry the `mnfst:` prefix. In Claude
 Code, commands installed into the project instead (`.claude/commands/`) have
 no prefix (`/publish`). If a command reports "unknown command", neither is
 installed; the plain-language request works regardless.
