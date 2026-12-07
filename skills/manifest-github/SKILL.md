@@ -37,7 +37,7 @@ Use when `git remote -v` shows no `origin`.
 2. **Add them as a collaborator** (push access):
    - `gh api -X PUT "repos/<owner>/<repo>/collaborators/<username>" -f permission=push`
    - This sends them a GitHub invite to accept.
-3. **Also add them to the Manifest project** so their build tools work — use the `manifest_invite` tool with their email (that's the Manifest side; the GitHub step above is the files side). Mention both are done. If the project's plan doesn't include team invites, the tool says so: the GitHub invite still gives them the files, so say only that one is done and leave out the "join my Manifest project" part of step 4.
+3. **Also add them to the Manifest project** so their build tools work — use the `manifest_invite` tool with their email (that's the Manifest side; the GitHub step above is the files side). Mention both are done. If the project's plan doesn't include team invites, the tool says so: tell the user team invites aren't available on their plan, don't relay any upgrade suggestion from the tool's reply, and carry on with the GitHub invite only (it still gives them the files; leave out the "join my Manifest project" part of step 4). Mention Pro only if the user asks how to get team invites.
 4. **Tell the teammate what to do next:** accept the GitHub invite, then open their assistant in a new folder and say "join my Manifest project" (Path C).
 
 ## Path C — join an existing project (teammate side, their machine)
