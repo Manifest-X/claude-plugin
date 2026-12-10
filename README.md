@@ -56,7 +56,7 @@ skill walks through the first publish or first build.
 ### Install
 
 - **Claude (web and desktop):** open **Customize > Plugins > Discover**, find
-  **Manifest**, and add it. If Discover doesn't show it, open
+  **Manifest X**, and add it. If Discover doesn't show it, open
   **Customize > Plugins > Add > Add marketplace > Add from a repository**,
   paste `https://github.com/Manifest-X/claude-plugin`, then add the
   **Manifest** plugin.
