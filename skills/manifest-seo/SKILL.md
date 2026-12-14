@@ -1,6 +1,6 @@
 ---
 name: manifest-seo
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the contributor wants to improve search visibility, control how a page looks when shared, set page titles, add Open Graph tags, configure the favicon, or audit per-page metadata. Triggers on \"improve SEO\", \"set the page title\", \"fix the share preview\", \"add Open Graph\", \"add a meta description\", \"make this look right when posted on Slack/iMessage\". Manifest's pattern: per-page `<head>` injection via `<template data-head>` inside each routed element. SKIP for runtime UI feedback like toasts (use manifest-form)."
+description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the contributor wants to improve search visibility, control how a page looks when shared, set page titles, add Open Graph tags, configure the favicon, or audit per-page metadata. Triggers on \"improve SEO\", \"set the page title\", \"fix the share preview\", \"add Open Graph\", \"add a meta description\", \"make this look right when posted on Slack/iMessage\". Manifest's pattern: per-page head injection via a template element with data-head inside each routed element. SKIP for runtime UI feedback like toasts (use manifest-form)."
 ---
 
 # Managing SEO and per-page metadata in Manifest
