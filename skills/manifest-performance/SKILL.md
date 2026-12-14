@@ -88,7 +88,9 @@ Alpine.data('inbox', () => ({
 - `x-if`/`x-show` wrapped around an already-closed menu/dialog/details "to save render cost" — redundant, the automatic deferral already does this.
 - `x-computed` for a trivial expression (`a + b`) — plain inline is fine; save it for work that grows with the data.
 
-## Further reading
+## Docs for the user
+
+For the user to read when they want more detail:
 
 - Performance overview, warming, measuring: https://manifestx.dev/docs/framework/getting-started/performance
 - Computed values: https://manifestx.dev/docs/framework/core-modules/computed

@@ -50,7 +50,7 @@ continue." A signed-in user with no projects is the normal start.
    project's name, and record the returned `project_id` as **Project id** in the block (see
    **manifest-workflow**). Then target it explicitly: pass `project_id` on
    every `manifest_*` call that takes one.
-   Ignore the result's `files` and `instructions`; write no file from it. The
+   Use only `project_id` from the result; write no file from it. The
    plugin already provides the Manifest server (a project-level one would load
    the same tools twice), and publishing through it needs nothing else. Headless
    or CI publishing (no assistant in the loop) is set up by the user outside the
@@ -60,7 +60,8 @@ continue." A signed-in user with no projects is the normal start.
    live, following **manifest-workflow** → "The managed flow". Record the result
    in the Manifest project block in the instructions file (see manifest-workflow).
 4. **Report the URL** in one line, and offer the next step: review, then "take
-   it live".
+   it live". On the first publish, mention that sites on the free plan show a
+   small "Made with Manifest" badge, which Manifest Pro removes.
 
 ## 3. First build from scratch
 
@@ -74,7 +75,7 @@ continue." A signed-in user with no projects is the normal start.
   - Create the project with `manifest_init` `mode: 'attach'`, record its
     **Project id** in the block, and write none of the returned files (as in
     section 2). Scaffold the starter template with
-    `npx mnfst-starter --here --name "<project name>"`, using the name you
+    `npx mnfst-starter --here --name '<project name>'`, using the name you
     passed to `manifest_init` (letters, digits, spaces, `.`, `_`, `-` only).
     This runs the `mnfst-starter` package from npm and writes only the template
     files and `.gitignore`.
@@ -86,10 +87,6 @@ continue." A signed-in user with no projects is the normal start.
   build, and publish its build output (`source='spa'`, `output_dir` = the build
   folder) after tying the folder to a project with `manifest_init`
   `mode: 'attach'`.
-
-If the Manifest skills are already available in this session (for example from
-the Manifest plugin), don't also install them into the project with
-`manifest_install_skills`: each skill would load twice.
 
 ## 4. No shell: a chat app
 

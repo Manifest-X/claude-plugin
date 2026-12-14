@@ -19,7 +19,8 @@ What you can ask your assistant to do:
 - Works in a chat app or a coding agent. Your free Manifest account is
   created the first time you connect.
 
-Manifest Pro also adds all-time analytics and removes the Manifest badge.
+Manifest Pro also adds all-time analytics and removes the "Made with Manifest"
+badge that free-plan sites show.
 
 ## Try it
 
@@ -56,11 +57,11 @@ skill walks through the first publish or first build.
 ### Install
 
 - **Claude (web and desktop):** open **Customize > Plugins > Discover**, find
-  **Manifest**, and add it. If Discover doesn't show it, open
+  **Manifest X**, and add it. If Discover doesn't show it, open
   **Customize > Plugins > Add > Add marketplace > Add from a repository**,
   paste `https://github.com/Manifest-X/claude-plugin`, then add the
-  **Manifest** plugin.
-- **Claude Code (terminal):** run `/plugin` and find Manifest in the directory,
+  **Manifest X** plugin.
+- **Claude Code (terminal):** run `/plugin` and find Manifest X in the directory,
   or add this repository as a marketplace:
 
   ```
@@ -96,6 +97,39 @@ With a shell on your computer, publishing uploads the project's build from it.
 In a chat app with no shell, the assistant builds in its code sandbox and
 sends the files in the publish call; larger projects need an agent with a shell
 and the project folder.
+
+## On your published site
+
+- **Badge (free plan).** Every page Manifest hosts on the free plan (live,
+  staging, and custom domains) shows a small "Made with Manifest" badge in the
+  bottom corner that links to manifestx.dev. Manifest Pro removes it.
+- **Analytics.** Hosted pages load Cloudflare Web Analytics, which counts visits
+  without cookies, unless you turn analytics off for the project.
+- **Showcase.** Free projects are public by default, and Manifest may feature
+  one on its website. Manifest Pro can make a project private.
+
+## What Manifest's tools can do
+
+The assistant uses these only when you ask for the task they serve. Tools that
+change something say so in their descriptions.
+
+- **Publish or change a live site:** publish, publish files, promote staging to
+  live, roll back (Pro), set the free address (the old one stops working), add
+  or remove a custom domain, turn server prerendering on or off, set showcase
+  visibility, turn analytics on or off. Each publish replaces the site, and
+  older deployments beyond the most recent few are deleted.
+- **Send something on your behalf:** invite a teammate (Pro; emails them a
+  sign-in link and creates their free account), ask the Manifest team for help
+  (after you approve the message), and form submissions or site payments
+  notifications to the email or webhook you set.
+- **Delete:** form submissions, a site's AI-assistant setup, saved payment
+  credentials, a teammate, or a custom domain, when you ask.
+- **Payments:** start a Manifest Pro checkout or open billing (project owner
+  only); set up payments on your own site (staging takes test payments unless
+  you switch on live mode for up to 72 hours); set up an AI assistant on your
+  site, which uses your own Anthropic API key.
+- **Access:** create a project, choose which project a chat works on, rotate a
+  project key, and remove a teammate.
 
 ## Skills
 
@@ -152,7 +186,8 @@ Authoring (projects built on the Manifest framework):
   Manifest project (`manifest_invite`, part of Manifest Pro), so Manifest can
   email them a link to join.
 - **npm** serves the Manifest command-line packages below when the assistant runs them
-  with `npx`, and the Capacitor packages if you package a native app.
+  with `npx` (Manifest's own packages, source at https://github.com/Manifest-X/Manifest),
+  and the Capacitor packages if you package a native app.
 - **CocoaPods or Swift Package Manager, GitHub, and Gradle repositories** serve
   the iOS and Android dependencies that `cap add` and `cap sync` download when
   you package a native app (`manifest-native`).
@@ -164,15 +199,18 @@ Authoring (projects built on the Manifest framework):
 **Commands the assistant may run** (where it has a shell on your computer,
 subject to your permission settings):
 
-- `npx mnfst-publish`: the publish command returned by `manifest_publish`.
-  The assistant runs it only if it has the expected form (an upload address on
-  `mcp.manifestx.dev`, then `npx mnfst-publish` with `--env`, `--source`, and
-  optionally `--output-dir`). It zips the project's files, leaving out
-  git-ignored files, and uploads them.
+- `npx mnfst-publish`: publishes the project. The assistant writes the
+  command itself from the plugin's own template; `manifest_publish` supplies
+  only a one-time upload address on `mcp.manifestx.dev`, filled in single
+  quotes. It uploads the project's files (kept with the deployment so it can be
+  restored) plus the build folder you set, which is what goes online. It
+  always leaves out git-ignored files (except that build folder), `.env`
+  files, keys and credential files, and refuses to upload anywhere but
+  `mcp.manifestx.dev`.
 - `npx mnfst-starter`: creates a new Manifest project from the starter
   template, in an empty folder (it stops if same-named files exist; the assistant
   asks before adding `--force` to replace them). It runs as
-  `npx mnfst-starter --here --name "<name>"`, which writes only the template
+  `npx mnfst-starter --here --name '<name>'`, which writes only the template
   files and `.gitignore`.
 - `npx mnfst-run`: local preview server.
 - `npx mnfst-render`: pre-renders a Manifest website.
@@ -184,7 +222,7 @@ subject to your permission settings):
 - Your project's own build and dev commands (for example `npm run build`).
 - `git`, and `gh` (the GitHub CLI) for the GitHub workflow. The assistant asks before
   installing `gh`.
-- `curl` to fetch a page you asked to rebuild, and `curl -sI
+- Your assistant's web fetch tool for a page you asked to rebuild, and `curl -s
   https://<domain>/.well-known/<file>` to check a native app's deep-link files
   on your live domain (`manifest-native`).
 
@@ -205,8 +243,9 @@ subject to your permission settings):
 - in Claude Code, `.claude/launch.json` preview settings in a folder holding several Manifest
   projects, and in each child project's own `.claude/launch.json`
   (`manifest-workspace`);
-- never `.env` or `.mcp.json`: the plugin provides the connector, and
-  publishing through it needs no key. Headless or CI publishing is set up by
+- never a new `.env` or `.mcp.json`: the plugin provides the connector, and
+  publishing through it needs no key. With your OK, the assistant removes a
+  leftover Manifest entry from an existing `.mcp.json`. Headless or CI publishing is set up by
   you, outside the plugin, with a project key kept in your CI's secret settings:
   https://manifestx.dev/docs/api/reference/authentication.
 

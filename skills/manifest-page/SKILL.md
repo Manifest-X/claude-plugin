@@ -133,9 +133,9 @@ With each item having a `slug` field (the URL segment to match):
 - **Don't pre-render manually** — `/mnfst:staging` handles render for website projects.
 - **Don't create a separate HTML file per page** unless the project already does so via a layout-component pattern (in which case use **manifest-component** to add it).
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
 - Router (full route grammar, `$route` magic): https://manifestx.dev/docs/framework/core-modules/router
 - Components (used as page-level layouts): https://manifestx.dev/docs/framework/core-modules/components
 - Markdown (for markdown-driven pages): https://manifestx.dev/docs/framework/core-modules/markdown

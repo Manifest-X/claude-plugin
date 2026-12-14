@@ -136,9 +136,9 @@ ship anyway — but make the issues visible.
 - **Don't add SEO content that contradicts the page content** — search engines penalise meta-vs-content mismatch and users feel deceived.
 - **Don't skip `alt` text on images.** Both an SEO and accessibility concern.
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
 - Components & `<template data-head>` (full head-injection mechanics): https://manifestx.dev/docs/framework/core-modules/components
 - Router (route matching, including `*` wildcards for template pages): https://manifestx.dev/docs/framework/core-modules/router
 - Websites publishing (prerender, sitemap, robots): https://manifestx.dev/docs/framework/publishing/websites

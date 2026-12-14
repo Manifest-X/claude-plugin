@@ -121,9 +121,9 @@ Last resort — only when no element primitive, semantic class, or utility fits.
 - **No Tailwind for things the semantic classes already do.** Don't write `<div class="flex flex-row">` when `<div class="row">` exists.
 - **No editing `lib/manifest.css`** — that's the framework. Theme tweaks go in `manifest.theme.css`.
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
 - Utilities (full semantic class list, `page` layout, form modifiers, typography helpers): https://manifestx.dev/docs/framework/styles/utilities
 - Theme (variables and how utilities derive from them): https://manifestx.dev/docs/framework/styles/theme
 - Reset (Manifest's base styles applied to raw HTML): https://manifestx.dev/docs/framework/styles/reset

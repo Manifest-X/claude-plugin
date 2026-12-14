@@ -100,8 +100,8 @@ When the user wants to add a *new* source (not edit existing):
 - **Don't forget the `data` key in `manifest.json`** — the source will silently fail to load.
 - **Don't add a CSV/JSON file just for "settings" or "config"** if you can put the value in `manifest.json` directly (already accessible as `$x.manifest.fieldName`).
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
 - Local Data (covers file sources, API sources, environment variables, `$query` operators, `$route`, array methods): https://manifestx.dev/docs/framework/core-modules/local-data
 - Markdown (rendering markdown files referenced from data fields): https://manifestx.dev/docs/framework/core-modules/markdown

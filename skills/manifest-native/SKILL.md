@@ -71,7 +71,7 @@ Run Capacitor's CLI as `npx --no-install cap …` and the assets tool as `npx --
    | `$secure` | `@aparajita/capacitor-secure-storage` |
    | `$biometric` | `@aparajita/capacitor-biometric-auth` or `@capgo/capacitor-native-biometric` |
 
-   These are the plugins the magics speak to directly. No adapter or setup script is needed. They're used only inside the native app: in a browser, `$secure` stays on unencrypted `localStorage` and `$biometric.available()` is `false`, so test them on a simulator or device. `$secure` stores values under the plugin's default `capacitor-storage_` prefix. For a different secure-storage plugin, hand an object with async `get`, `set`, `remove`, `keys` and `clear` to `$secure.use(adapter)`.
+   The `@aparajita/*` and `@capgo/*` packages are community plugins, published by neither Manifest nor Capacitor: install one only when the user wants that capability, after naming the package to them. These are the plugins the magics speak to directly. No adapter or setup script is needed. They're used only inside the native app: in a browser, `$secure` stays on unencrypted `localStorage` and `$biometric.available()` is `false`, so test them on a simulator or device. `$secure` stores values under the plugin's default `capacitor-storage_` prefix. For a different secure-storage plugin, hand an object with async `get`, `set`, `remove`, `keys` and `clear` to `$secure.use(adapter)`.
 
 3. **Write `capacitor.config.json`.** Take `appName` from `manifest.json` `short_name`, and the splash colour from `background_color`. Ask the user for `appId`, a reverse-DNS bundle id they own (`com.acme.app`). It can't be changed after the first store upload. Add a `"PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }` entry under `plugins` only if the app uses `$push`.
    ```json
@@ -187,7 +187,9 @@ A valid build isn't an approved one. Run this before the user submits, and repor
 - **Don't run store-facing steps for the user.** Uploading, submitting, accepting agreements and paying fees are theirs.
 - **Don't edit `/website/` or `.app-www/` by hand.** Both are regenerated.
 
-## Further reading
+## Docs for the user
+
+For the user to read when they want more detail:
 
 - Native apps (paths per OS, Passing review): https://manifestx.dev/docs/framework/publishing/native-apps
 - Web apps (PWA fields, install, offline): https://manifestx.dev/docs/framework/publishing/web-apps

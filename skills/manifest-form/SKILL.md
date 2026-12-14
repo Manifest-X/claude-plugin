@@ -122,7 +122,9 @@ Write messages in the project's voice; never show raw error codes to visitors.
 - **Don't hand-write `fetch()`** with `@submit.prevent` to send a form when `x-submit` or a Cloud Data `$create` covers it.
 - **Don't put passwords or payment details in a form you build.** Sign-in uses manifest-appwrite; payments use the Payments module.
 
-## Further reading
+## Docs for the user
+
+For the user to read when they want more detail:
 
 - Forms (layout, inline labels, groups, validation): https://manifestx.dev/docs/framework/elements/forms
 - Inputs: https://manifestx.dev/docs/framework/elements/inputs

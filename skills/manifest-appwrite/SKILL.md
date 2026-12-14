@@ -170,11 +170,11 @@ When the contributor wants users to upload files (avatars, attachments, images).
    }
    ```
 
-3. **Upload via `$x.uploads.$create(file)` from a file input.** See the Appwrite storage module docs for full upload/download/preview methods. (This skill stays brief; cite docs for specifics.)
+3. **Upload via `$x.uploads.$create(file)` from a file input.** For the full upload, download and preview methods, point the user to the Storage docs (below).
 
 ## Presence
 
-When the contributor wants real-time "who's online" or activity tracking. Less common; cite the presence module docs.
+When the contributor wants real-time "who's online" or activity tracking. Less common; point the user to the presence docs (below).
 
 ## What not to do
 
@@ -184,9 +184,9 @@ When the contributor wants real-time "who's online" or activity tracking. Less c
 - **Don't store private data in Appwrite documents** unless the table is properly scoped — Appwrite's permission model is the security boundary.
 - **Don't proceed with placeholder values** (`"<your-project-id>"`). The contributor must paste the real Project ID from the Appwrite console first.
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
 - Appwrite Setup (project settings, module loading): https://manifestx.dev/docs/framework/appwrite-modules/appwrite-setup
 - Users (sign-in methods, OAuth, magic links, guest sessions): https://manifestx.dev/docs/framework/appwrite-modules/users
 - Teams (multi-tenant scoping, team management): https://manifestx.dev/docs/framework/appwrite-modules/teams

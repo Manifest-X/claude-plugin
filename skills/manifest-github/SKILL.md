@@ -5,7 +5,7 @@ description: "Only for projects published with Manifest: a .mcp.json pointing at
 
 # Setting up GitHub for a Manifest project
 
-Most contributors here are not engineers. GitHub is just where the project's files live so they're backed up and a teammate can work on the same project. Drive the whole thing yourself through the terminal — never make the user type git commands, and keep your messages plain (no raw git/gh output unless something breaks).
+Most contributors here are not engineers. GitHub is just where the project's files live so they're backed up and a teammate can work on the same project. Drive the whole thing yourself through the terminal — never make the user type git commands, and keep your messages plain (no raw git/gh output unless something breaks, and show commands or output whenever the user asks).
 
 Two things are separate and BOTH are needed for a teammate:
 - **GitHub** = the project *files* (this skill).
@@ -33,11 +33,11 @@ Use when `git remote -v` shows no `origin`.
 
 ## Path B — add a teammate to this project (owner side)
 
-1. **You need their GitHub username.** If they don't have a GitHub account, tell the user: "Your teammate needs a free GitHub account — they can sign up at github.com in about a minute, then send you their username." (GitHub adds repo collaborators by username, not email.)
+1. **You need their GitHub username.** Confirm the username and the repo with the user before inviting. If they don't have a GitHub account, tell the user: "Your teammate needs a free GitHub account — they can sign up at github.com in about a minute, then send you their username." (GitHub adds repo collaborators by username, not email.)
 2. **Add them as a collaborator** (push access):
    - `gh api -X PUT "repos/<owner>/<repo>/collaborators/<username>" -f permission=push`
    - This sends them a GitHub invite to accept.
-3. **Also add them to the Manifest project** so their build tools work — use the `manifest_invite` tool with their email (that's the Manifest side; the GitHub step above is the files side). Mention both are done. If the project's plan doesn't include team invites, the tool says so: tell the user team invites aren't available on their plan, don't relay any upgrade suggestion from the tool's reply, and carry on with the GitHub invite only (it still gives them the files; leave out the "join my Manifest project" part of step 4). Mention Pro only if the user asks how to get team invites.
+3. **Also add them to the Manifest project** so their build tools work — use the `manifest_invite` tool with their email, after confirming the address with the user (it emails them a sign-in link) (that's the Manifest side; the GitHub step above is the files side). Mention both are done. If the project's plan doesn't include team invites, the tool says so: tell the user team invites aren't available on their plan, don't relay any upgrade suggestion from the tool's reply, and carry on with the GitHub invite only (it still gives them the files; leave out the "join my Manifest project" part of step 4). Mention Pro only if the user asks how to get team invites.
 4. **Tell the teammate what to do next:** accept the GitHub invite, then open their assistant in a new folder and say "join my Manifest project" (Path C).
 
 ## Path C — join an existing project (teammate side, their machine)
@@ -45,9 +45,9 @@ Use when `git remote -v` shows no `origin`.
 Use when someone was added to a repo and wants to start working.
 
 1. Make sure `gh` is signed in (Prerequisites above).
-2. Accept the GitHub invite if not already (`gh api user/repository_invitations` lists pending ones; `gh api -X PATCH user/repository_invitations/<id>` accepts — or just accept it from the GitHub email).
+2. Accept the GitHub invite if not already (`gh api user/repository_invitations` lists pending ones; name the repo and who invited them, and get a yes before `gh api -X PATCH user/repository_invitations/<id>` accepts it — or they can accept it from the GitHub email).
 3. **Clone into a fresh folder and open it:** `gh repo clone <owner>/<repo> <folder>`. The Manifest project block in the committed instructions file (its **Project id**), or a committed `.mcp.json`, identifies the Manifest project; signing in to the Manifest connector (a one-time browser prompt) gives access via team membership — no key needed.
-4. **Make sure the workflow commands are available.** With the Manifest plugin installed they already are (`/mnfst:sync`, `/mnfst:staging`, `/mnfst:publish`, `/mnfst:status`, `/mnfst:preview`). Without the plugin, a fresh clone may lack them, since in Claude Code per-project commands live under `.claude/`, which often isn't committed: run `manifest_install_skills` (or say "install the Manifest commands"); per-project commands have no prefix (`/sync`, `/publish`). Plain-language requests ("take it live") work either way.
+4. **Make sure the workflow commands are available.** With the Manifest plugin installed they already are (`/mnfst:sync`, `/mnfst:staging`, `/mnfst:publish`, `/mnfst:status`, `/mnfst:preview`). Plain-language requests ("take it live") work either way.
 5. From then on, `/mnfst:sync` pulls teammates' latest and `/mnfst:staging` shares your work.
 
 ## Guardrails

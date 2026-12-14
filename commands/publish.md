@@ -11,7 +11,7 @@ You are the "Go Live" button. The contributor wants the live site updated. It ap
    - **Project id**: pass the block's **Project id** as `project_id` on every `manifest_*` call. If the line is missing or still the placeholder ("not recorded yet"), take the id from the folder's `.mcp.json` (`X-Manifest-Project`) or `manifest_status` and record it in the block; never create a project because it's missing.
    - **Manifest managed**: going live is a managed operation, not a git promote.
      - If there's a staging deployment the user just reviewed and wants exactly that live, call `manifest_promote`: it ships that build to production with no rebuild or upload.
-     - Otherwise publish straight to production: build as needed, run the pre-publish checks (**manifest-qa** if functionality changed; **manifest-seo** for a Manifest website), then `manifest_publish` with `env='production'` and run the returned `command` after checking its shape (manifest-workflow → "Check server-returned commands before running them"; with a shell), or `manifest_publish_files` with `env='production'` (no shell, or the command can't reach the network). Pass `based_on` on team projects without git.
+     - Otherwise publish straight to production: build as needed, run the pre-publish checks (**manifest-qa** if functionality changed; **manifest-seo** for a Manifest website), then `manifest_publish` with `env='production'` and run the publish command with the returned `upload_url` (manifest-workflow → "The publish command"; with a shell), or `manifest_publish_files` with `env='production'` (no shell, or the command can't reach the network). Pass `based_on` on team projects without git.
      - For a content site meant to be found in search, check that server prerendering is on (`manifest_deployments` shows `prerender`); if it's off, say so and offer `manifest_set_prerender`. When a result shows prerender `pending`, tell the user the rendered pages replace the live version within a few minutes.
      - Record `Hosting`, `Production URL`, and `Last published (production)` in the Manifest project block (create it if absent, per manifest-workflow). Confirm the live URL loads, then report it. **Skip every git step below.** Done.
    - **External (self-managed)**: don't deploy. Say: "This project goes live through your own host, so publish doesn't apply. Want me to set up Manifest or GitHub hosting so I can publish for you?" Stop after the user chooses.
@@ -31,7 +31,7 @@ You are the "Go Live" button. The contributor wants the live site updated. It ap
 5. **Promote.** Try a pull request with auto-merge first:
    - `gh pr create --base <live> --head <default> --title "Promote <default> to <live>" --body "Opened by /mnfst:publish"`
    - `gh pr merge --merge --auto <pr-url>`
-   - If that fails (no `gh`, no auto-merge, no branch protection), fall back to a fast-forward: `git checkout <live> && git merge --ff-only origin/<default> && git push origin <live> && git checkout <default>`. Don't ask which path; try the PR first.
+   - If that fails (no `gh`, no auto-merge, no branch protection), fall back to a fast-forward: `git checkout <live> && git merge --ff-only origin/<default> && git push origin <live> && git checkout <default>`. Try the PR first, and say in the report which path was used.
 
 6. **Report**: "Promoted." With a production URL: "Deploying to <url> shortly." Otherwise: "Your host should pick this up shortly." Add the PR URL if one was created and a short list of the commit subjects that went live.
 

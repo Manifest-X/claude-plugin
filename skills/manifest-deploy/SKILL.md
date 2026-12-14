@@ -108,8 +108,8 @@ For an app-store listing (App Store, Google Play, Microsoft Store) or a packaged
 - **Don't strip PWA fields without grepping for `$x.manifest.` first.** Hidden breakage waiting to happen — the page renders fine in dev, then OG previews go blank in production.
 - **Don't manually maintain `sitemap.xml` or `robots.txt`** — `mnfst-render` generates them from routes and the top-level `live_url` in `manifest.json`. Manual edits are overwritten on next render.
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
 - Websites publishing (full prerender, sitemap, robots, deployment): https://manifestx.dev/docs/framework/publishing/websites
 - Web App Manifest spec (PWA fields): https://developer.mozilla.org/en-US/docs/Web/Manifest

@@ -111,8 +111,8 @@ For URL-based switching (`/fr/about`), use plain `<a href="/fr/about">` links �
 - **Don't leave a locale partially translated** — fall back to default locale is silent and produces mixed-language UI in production.
 - **Don't forget RTL.** If adding Arabic, Hebrew, Farsi, etc., visually verify the layout in the preview — `dir="rtl"` is automatic but some visual elements (icon directionality, custom spacing) may need manual fixes.
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
 - Localization (URL paths, `$locale` magic, full RTL language list, language detection priority): https://manifestx.dev/docs/framework/core-modules/localization
 - Local Data (CSV format, registration, `$x` access — same as translation files): https://manifestx.dev/docs/framework/core-modules/local-data

@@ -161,9 +161,9 @@ When you build a layout, **don't try to fit these into the page's flex/grid cont
 - **Don't reinvent `<button>` as a `<div>` for "design reasons".** Manifest auto-styles `<button>` and it's accessible by default.
 - **Don't add `gap`/`padding` to every direct child.** Set `gap` on the parent flex container; the children stay clean.
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
 - Utilities (`page`, `content`, `row`, `col`, `center`, full layout class list): https://manifestx.dev/docs/framework/styles/utilities
 - Sidebars (popover-style drawers, `appear-start`, custom transitions): https://manifestx.dev/docs/framework/elements/sidebars
 - Dialogs (modal layout with `<header>/<main>/<footer>`, nesting, light dismiss): https://manifestx.dev/docs/framework/elements/dialogs
