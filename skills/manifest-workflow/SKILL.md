@@ -184,10 +184,12 @@ MNFST_PUBLISH_UPLOAD_URL='<upload_url>' npx mnfst-publish --env <staging|product
   a command.
 - Don't print, open or call `upload_url` yourself.
 
-`mnfst-publish` uploads the project folder (or, with `--output-dir`, that
-build folder). It always leaves out git-ignored files, `.env` files, keys and
-credential files, and anything listed in `.manifestignore`. It prints the live
-URL. Before the first publish, tell the user which folder goes online.
+`mnfst-publish` uploads the project's files (kept with the deployment so it
+can be restored), plus the build folder named by `--output-dir`, which is
+what goes online. It always leaves out git-ignored files (except that build
+folder), `.env` files, keys and credential files, and anything listed in
+`.manifestignore`. It prints the live URL. Before the first publish, tell the
+user what is uploaded and which folder goes online.
 
 ## The managed flow
 

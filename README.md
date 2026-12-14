@@ -202,9 +202,11 @@ subject to your permission settings):
 - `npx mnfst-publish`: publishes the project. The assistant writes the
   command itself from the plugin's own template; `manifest_publish` supplies
   only a one-time upload address on `mcp.manifestx.dev`, filled in single
-  quotes. It uploads the project folder (or the build folder you set), always
-  leaving out git-ignored files, `.env` files, keys and credential files, and
-  refuses to upload anywhere but `mcp.manifestx.dev`.
+  quotes. It uploads the project's files (kept with the deployment so it can be
+  restored) plus the build folder you set, which is what goes online. It
+  always leaves out git-ignored files (except that build folder), `.env`
+  files, keys and credential files, and refuses to upload anywhere but
+  `mcp.manifestx.dev`.
 - `npx mnfst-starter`: creates a new Manifest project from the starter
   template, in an empty folder (it stops if same-named files exist; the assistant
   asks before adding `--force` to replace them). It runs as
