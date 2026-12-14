@@ -5,7 +5,7 @@ description: "Manifest framework projects only: SKIP unless the project has a Ma
 
 # Manifest framework primer
 
-A Manifest project is built on the [Manifest framework](https://manifestx.dev). Manifest is an Alpine.js-based framework that runs directly in the browser — no build step. Edit HTML, CSS, and data files. It's HTML-first but not frontend-only: it also has plugins for dynamic data (REST/GraphQL APIs) and an Appwrite-backed backend (sign-in, databases, storage), so backend needs are in scope.
+A Manifest project is built on the [Manifest framework](https://manifestx.dev). Manifest is an Alpine.js-based framework that runs directly in the browser — no build step. Edit HTML, CSS, and data files. It's HTML-first but not frontend-only: it also has modules for dynamic data (REST/GraphQL APIs) and an Appwrite-backed backend (sign-in, databases, storage), so backend needs are in scope.
 
 When you're unsure about Manifest syntax, attributes, directives, plugins, or APIs, check the other `manifest-*` skills first. If they don't cover it, don't guess: tell the user what you're unsure of and point them to the reference docs at **https://manifestx.dev/docs**.
 

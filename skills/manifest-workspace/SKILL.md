@@ -64,6 +64,14 @@ Two facts that make this clean:
    simplest path is to **open the session directly in the child repo** —
    its own `.claude/launch.json` is then unambiguous.
 
+## Publishing and project tools from a parent folder
+
+A parent folder has no single project. Name it in every Manifest tool call
+(`project_id`, from the child's `CLAUDE.md` project block) rather than relying
+on `manifest_select_project`: that choice is shared by every window on the
+account, so two chats here working on different children change it under each
+other. Check the `project` field in each result before trusting it.
+
 ## What not to do
 
 - **Don't hardcode/assign fixed ports to dodge collisions** — that just moves the

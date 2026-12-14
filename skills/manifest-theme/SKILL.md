@@ -43,9 +43,9 @@ All theme values live in `manifest.theme.css` as CSS custom properties. **Always
 - **Don't edit `lib/manifest.css` or `lib/manifest.min.css`** — those are framework files. Only edit `manifest.theme.css`.
 - Don't change the palette `--color-50`–`--color-950` casually — it cascades into every semantic variable. For a brand color shift, change `--color-brand-*` only.
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
-- Theme (full variable list, dark mode overrides, customization): https://manifestx.dev/docs/styles/theme
-- Color Modes (light/dark switching, `prefers-color-scheme`): https://manifestx.dev/docs/styles/color-modes
-- Utilities (auto-generated utility class names from theme variables): https://manifestx.dev/docs/styles/utilities
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
+- Theme (full variable list, dark mode overrides, customization): https://manifestx.dev/docs/framework/styles/theme
+- Color Modes (light/dark switching, `prefers-color-scheme`): https://manifestx.dev/docs/framework/styles/color-modes
+- Utilities (auto-generated utility class names from theme variables): https://manifestx.dev/docs/framework/styles/utilities

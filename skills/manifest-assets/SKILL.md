@@ -85,7 +85,7 @@ The default `--font-sans` in `manifest.theme.css` is the system font stack — f
 
 ### Self-hosted (faster, no third-party request)
 
-1. **Download the font files** (`.woff2` recommended) into `/fonts/`.
+1. **Download the font files** (`.woff2` recommended) from the source the user names, into `/fonts/` under names you choose.
 2. **Add `@font-face` rules** to `manifest.theme.css` or a separate stylesheet:
    ```css
    @font-face {
@@ -115,10 +115,10 @@ For mono fonts (code blocks), set `--font-mono` similarly.
 - **Don't include `width` and `height` attributes that mismatch the actual image.** They tell the browser to reserve layout space — wrong values cause layout shift.
 - **Don't load 12 weights from Google Fonts** when you only use 2. Each weight is a separate download. List only the weights you actually use.
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
-- Reset (default `<img>`, `<picture>`, `<svg>` styling): https://manifestx.dev/docs/styles/reset
-- Theme (`--font-sans`, `--font-mono` variables): https://manifestx.dev/docs/styles/theme
-- Icons (Iconify usage, icon sets): https://manifestx.dev/docs/elements/icons
-- SVGs: https://manifestx.dev/docs/elements/svgs
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
+- Reset (default `<img>`, `<picture>`, `<svg>` styling): https://manifestx.dev/docs/framework/styles/reset
+- Theme (`--font-sans`, `--font-mono` variables): https://manifestx.dev/docs/framework/styles/theme
+- Icons (Iconify usage, icon sets): https://manifestx.dev/docs/framework/elements/icons
+- SVGs: https://manifestx.dev/docs/framework/elements/svgs

@@ -53,8 +53,8 @@ Components in Manifest are plain HTML files registered in `manifest.json`. The f
 - Don't use frameworks-style props (`{{ heading }}`, `<slot>`) — Manifest uses `$modify()` and child content passthrough only.
 - Don't self-close `<x-component />` — use `<x-component></x-component>`.
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
-- Components (full `$modify` semantics, `<template data-head>`, edge cases): https://manifestx.dev/docs/core-plugins/components
-- Markdown (placing components inside markdown files): https://manifestx.dev/docs/core-plugins/markdown
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
+- Components (full `$modify` semantics, `<template data-head>`, edge cases): https://manifestx.dev/docs/framework/core-modules/components
+- Markdown (placing components inside markdown files): https://manifestx.dev/docs/framework/core-modules/markdown

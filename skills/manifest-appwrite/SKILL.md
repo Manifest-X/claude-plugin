@@ -5,7 +5,7 @@ description: "Manifest framework projects only: SKIP unless the project has a Ma
 
 # Working with Appwrite in Manifest
 
-Appwrite is Manifest's recommended backend for anything that needs persistence, auth, or real users. Open-source, generous free cloud tier, configured via `manifest.json`. All four Appwrite plugins (auth, database, storage, presence) share the same setup and access patterns.
+Appwrite is Manifest's recommended backend for anything that needs persistence, auth, or real users. Open-source, generous free cloud tier, configured via `manifest.json`. All four Appwrite modules (auth, database, storage, presence) share the same setup and access patterns.
 
 ## Step 0 — detect setup state
 
@@ -48,7 +48,7 @@ The contributor must do the Appwrite-side parts in the Appwrite console themselv
 
 ## Auth
 
-When the contributor wants sign-in/signup. Manifest's auth plugin handles unrecognized-user account creation automatically — no separate signup flow needed.
+When the contributor wants sign-in/signup. Manifest's Auth module handles unrecognized-user account creation automatically — no separate signup flow needed.
 
 1. **In `manifest.json`**, add an `auth.methods` array to the `appwrite` block:
    ```json
@@ -170,11 +170,11 @@ When the contributor wants users to upload files (avatars, attachments, images).
    }
    ```
 
-3. **Upload via `$x.uploads.$create(file)` from a file input.** See the Appwrite storage plugin docs for full upload/download/preview methods. (This skill stays brief; cite docs for specifics.)
+3. **Upload via `$x.uploads.$create(file)` from a file input.** For the full upload, download and preview methods, point the user to the Storage docs (below).
 
 ## Presence
 
-When the contributor wants real-time "who's online" or activity tracking. Less common; cite the presence plugin docs.
+When the contributor wants real-time "who's online" or activity tracking. Less common; point the user to the presence docs (below).
 
 ## What not to do
 
@@ -184,11 +184,11 @@ When the contributor wants real-time "who's online" or activity tracking. Less c
 - **Don't store private data in Appwrite documents** unless the table is properly scoped — Appwrite's permission model is the security boundary.
 - **Don't proceed with placeholder values** (`"<your-project-id>"`). The contributor must paste the real Project ID from the Appwrite console first.
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
-- Appwrite Setup (project settings, plugin loading): https://manifestx.dev/docs/framework/appwrite-plugins/appwrite-setup
-- Users (sign-in methods, OAuth, magic links, guest sessions): https://manifestx.dev/docs/framework/appwrite-plugins/users
-- Teams (multi-tenant scoping, team management): https://manifestx.dev/docs/framework/appwrite-plugins/teams
-- Databases (CRUD methods, scope, queries, realtime): https://manifestx.dev/docs/framework/appwrite-plugins/databases
-- Storage (file upload/download/preview): https://manifestx.dev/docs/framework/appwrite-plugins/storage
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
+- Appwrite Setup (project settings, module loading): https://manifestx.dev/docs/framework/appwrite-modules/appwrite-setup
+- Users (sign-in methods, OAuth, magic links, guest sessions): https://manifestx.dev/docs/framework/appwrite-modules/users
+- Teams (multi-tenant scoping, team management): https://manifestx.dev/docs/framework/appwrite-modules/teams
+- Databases (CRUD methods, scope, queries, realtime): https://manifestx.dev/docs/framework/appwrite-modules/databases
+- Storage (file upload/download/preview): https://manifestx.dev/docs/framework/appwrite-modules/storage

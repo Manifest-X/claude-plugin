@@ -16,7 +16,7 @@ The build settings below are for Manifest framework projects. A project built wi
 ### Manifest managed (the zero-setup default)
 
 For anyone who "just wants it online" — especially solo, non-technical users. No GitHub, no host account, no build config. Publishing is the `manifest_publish` tool (it's what `/mnfst:staging` and `/mnfst:publish` call in this mode), the site is served at `*.manifestx.ai`, and custom domains are handled in chat via `manifest_add_domain`.
-- **To select it:** just publish — follow the publish flow in **manifest-workflow** (the user can say "put it online" or run `/mnfst:publish`). After the first publish, record `Hosting: Manifest managed` and the live URL in the Manifest project block (see **manifest-workflow**).
+- **To select it:** just publish — follow the publish flow in **manifest-workflow** (the user can say "put it online" or run `/mnfst:publish`). After the first publish, record `Hosting: Manifest managed` and the live URL in the Manifest project block (the publish result asks for this).
 - **Best for:** solo creators, quick launches, demos, anyone without a GitHub/CI workflow.
 
 The own-host options below connect a Git repo so a team can collaborate through branches and the host rebuilds on push. Use them when the project has outgrown solo managed hosting.
@@ -95,7 +95,7 @@ This is desirable for most projects. But for a marketing site or simple landing 
    rg '\$x\.manifest\.' --type=html
    ```
    Starter projects commonly reference `$x.manifest.name` (OG title), `$x.manifest.live_url` (canonical URL, OG URL), and `$x.manifest.author` (meta author). Don't strip a field that's still referenced — either replace those references with hardcoded values or move them to a different data source first.
-2. **Are there PWA-related tags in `<head>`?** Look for `<meta name="theme-color">` and the `<link rel="manifest">` line. The `<link rel="manifest">` should stay (Manifest's data plugin needs it to load `manifest.json` as a config file too); the `<meta name="theme-color">` can go if you don't care about the address-bar color.
+2. **Are there PWA-related tags in `<head>`?** Look for `<meta name="theme-color">` and the `<link rel="manifest">` line. The `<link rel="manifest">` should stay (Manifest's data module needs it to load `manifest.json` as a config file too); the `<meta name="theme-color">` can go if you don't care about the address-bar color.
 
 Even for non-PWA projects, keep `name`, `description`, `start_url`, and `live_url` — they're often referenced by SEO tags, sitemap generation, and Manifest's own auto-detection logic.
 
@@ -106,10 +106,10 @@ For an app-store listing (App Store, Google Play, Microsoft Store) or a packaged
 - **Don't try to make `npx mnfst-render` run on Appwrite Sites.** Render locally, commit `/website/`, deploy.
 - **Don't push directly to the live branch to deploy.** Promote through the publish flow in **manifest-workflow**. Direct pushes bypass the eyeball-staging step and any branch protection.
 - **Don't strip PWA fields without grepping for `$x.manifest.` first.** Hidden breakage waiting to happen — the page renders fine in dev, then OG previews go blank in production.
-- **Don't manually maintain `sitemap.xml` or `robots.txt`** — `mnfst-render` generates them from routes and `prerender.liveUrl`. Manual edits are overwritten on next render.
+- **Don't manually maintain `sitemap.xml` or `robots.txt`** — `mnfst-render` generates them from routes and the top-level `live_url` in `manifest.json`. Manual edits are overwritten on next render.
 
-## Further reading
+## Docs for the user
 
-If the recipe above doesn't cover the situation, consult:
-- Websites publishing (full prerender, sitemap, robots, deployment): https://manifestx.dev/docs/publishing/websites
+If this skill doesn't cover the situation, don't guess: tell the user what you're unsure of and point them to:
+- Websites publishing (full prerender, sitemap, robots, deployment): https://manifestx.dev/docs/framework/publishing/websites
 - Web App Manifest spec (PWA fields): https://developer.mozilla.org/en-US/docs/Web/Manifest

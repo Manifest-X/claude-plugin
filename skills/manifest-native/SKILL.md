@@ -5,7 +5,7 @@ description: "Manifest framework projects only: SKIP unless the project has a Ma
 
 # Packaging a Manifest project as a native app
 
-One codebase serves the website, the installed PWA and the packaged app. Native is a packaging layer **beside** the project, never a fork of it: no iOS-only copy, no second set of pages. Plugins already degrade to the web, and the [Device plugin](https://manifestx.dev/docs/framework/core-plugins/device) switches to Capacitor inside the app.
+One codebase serves the website, the installed PWA and the packaged app. Native is a packaging layer **beside** the project, never a fork of it: no iOS-only copy, no second set of pages. Modules already degrade to the web, and the [Device module](https://manifestx.dev/docs/framework/core-modules/device) switches to Capacitor inside the app.
 
 **Manifest configures the app; the user runs the native toolchain.** No Manifest tool builds, signs or submits an app, and you can't operate Xcode, Android Studio or the store consoles for the user.
 
@@ -57,7 +57,7 @@ Run Capacitor's CLI as `npx --no-install cap …` and the assets tool as `npx --
    npm install @capacitor/core @capacitor/cli @capacitor/ios @capacitor/android @capacitor/splash-screen @capacitor/status-bar
    npm install -D mnfst-render@^0.5.56 @capacitor/assets puppeteer
    ```
-   Drop `@capacitor/ios` or `@capacitor/android` for a platform they don't ship. This creates `package.json` and `node_modules/` if the project had neither. That's expected. `mnfst-render` needs `puppeteer` in the project to prerender.
+   Drop `@capacitor/ios` or `@capacitor/android` for a platform they don't ship. This creates `package.json` and `node_modules/` if the project had neither. That's expected. `mnfst-render` needs Puppeteer to prerender: in the project, or (from mnfst-render 0.5.66) one global install that serves every project on the device. If `npm ls -g puppeteer` shows it, drop `puppeteer` from the line above.
 2. **Install the plugins for the capabilities you use.** Without its plugin, a magic falls back to web behaviour (Web Share, a file input, `navigator.vibrate`, the Notification API), and `$biometric` reports unsupported:
 
    | Magic | Install |
@@ -71,7 +71,7 @@ Run Capacitor's CLI as `npx --no-install cap …` and the assets tool as `npx --
    | `$secure` | `@aparajita/capacitor-secure-storage` |
    | `$biometric` | `@aparajita/capacitor-biometric-auth` or `@capgo/capacitor-native-biometric` |
 
-   These are the plugins the magics speak to directly. No adapter or setup script is needed. They're used only inside the native app: in a browser, `$secure` stays on unencrypted `localStorage` and `$biometric.available()` is `false`, so test them on a simulator or device. `$secure` stores values under the plugin's default `capacitor-storage_` prefix. For a different secure-storage plugin, hand an object with async `get`, `set`, `remove`, `keys` and `clear` to `$secure.use(adapter)`.
+   The `@aparajita/*` and `@capgo/*` packages are community plugins, published by neither Manifest nor Capacitor: install one only when the user wants that capability, after naming the package to them. These are the plugins the magics speak to directly. No adapter or setup script is needed. They're used only inside the native app: in a browser, `$secure` stays on unencrypted `localStorage` and `$biometric.available()` is `false`, so test them on a simulator or device. `$secure` stores values under the plugin's default `capacitor-storage_` prefix. For a different secure-storage plugin, hand an object with async `get`, `set`, `remove`, `keys` and `clear` to `$secure.use(adapter)`.
 
 3. **Write `capacitor.config.json`.** Take `appName` from `manifest.json` `short_name`, and the splash colour from `background_color`. Ask the user for `appId`, a reverse-DNS bundle id they own (`com.acme.app`). It can't be changed after the first store upload. Add a `"PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }` entry under `plugins` only if the app uses `$push`.
    ```json
@@ -133,7 +133,7 @@ Run Capacitor's CLI as `npx --no-install cap …` and the assets tool as `npx --
 - iOS: `/.well-known/apple-app-site-association`, plus the user enables the Associated Domains capability.
 - Android: `/.well-known/assetlinks.json` and an intent filter. The same file is needed for TWA packages.
 
-Put both files in a `.well-known/` folder at the project root. It publishes in SPA and render projects alike: `mnfst-render` 0.5.56+ copies `.well-known/`, and no other dot-folder. Publish, then check each file with `curl -s https://<domain>/.well-known/<file>`. It must print the file's JSON. An SPA project answers a missing file with its HTML page and a 200, so a status check alone proves nothing. If the file is missing from a render project, check the installed `mnfst-render` version. Don't hand-place it in `/website/`.
+Put both files in a `.well-known/` folder at the project root. It publishes in SPA and render projects alike: `mnfst-render` 0.5.56+ copies `.well-known/`, and no other dot-folder. Publish, then check each file with `curl -s https://<domain>/.well-known/<file>`. It must print the file's JSON. Manifest hosting answers a missing `.well-known` file with a 404. If the file is missing from a render project, check the installed `mnfst-render` version. Don't hand-place it in `/website/`.
 
 ## 4. Verify the wrap (first run)
 
@@ -163,11 +163,11 @@ A valid build isn't an approved one. Run this before the user submits, and repor
 - [ ] The branded splash and a theme-matched status bar mean launch never flashes white.
 
 **Do something native**
-- [ ] At least one real device capability through the Device plugin: Face ID (`$biometric`), push (`$push`), haptics, share or camera. If there's none, propose the one that fits the app.
+- [ ] At least one real device capability through the Device module: Face ID (`$biometric`), push (`$push`), haptics, share or camera. If there's none, propose the one that fits the app.
 - [ ] That capability is named in the review notes so the reviewer finds it. Draft the notes for the user.
 
 **Payments**
-- [ ] Physical goods and services may sell in the app through the [Payments plugin](https://manifestx.dev/docs/framework/core-plugins/payments).
+- [ ] Physical goods and services may sell in the app through the [Payments module](https://manifestx.dev/docs/framework/core-modules/payments).
 - [ ] Digital goods and subscriptions used in the app must go through Apple In-App Purchase. Manifest has no In-App Purchase integration and no native Apple Pay adapter. If the app sells digital content, raise it with the user before they submit.
 
 **Compliance**
@@ -187,9 +187,11 @@ A valid build isn't an approved one. Run this before the user submits, and repor
 - **Don't run store-facing steps for the user.** Uploading, submitting, accepting agreements and paying fees are theirs.
 - **Don't edit `/website/` or `.app-www/` by hand.** Both are regenerated.
 
-## Further reading
+## Docs for the user
+
+For the user to read when they want more detail:
 
 - Native apps (paths per OS, Passing review): https://manifestx.dev/docs/framework/publishing/native-apps
 - Web apps (PWA fields, install, offline): https://manifestx.dev/docs/framework/publishing/web-apps
-- Device plugin (magics, Capacitor plugin mapping): https://manifestx.dev/docs/framework/core-plugins/device
+- Device module (magics, Capacitor plugin mapping): https://manifestx.dev/docs/framework/core-modules/device
 - Capacitor: https://capacitorjs.com/docs · PWABuilder: https://www.pwabuilder.com
