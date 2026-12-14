@@ -1,7 +1,7 @@
 {
   "name": "mnfst",
   "displayName": "Manifest X",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Publish websites and apps you build with Claude. Includes free hosting, custom domains, preview links, and analytics.",
   "author": {
     "name": "MNFST OÜ",
