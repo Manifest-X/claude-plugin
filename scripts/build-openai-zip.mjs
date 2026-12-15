@@ -21,9 +21,9 @@ const ui = oai.interface ?? {};
 for (const key of ['version', 'homepage', 'repository', 'license']) {
   check(portable[key] === claude[key], `${key} differs between plugin.json and .claude-plugin/plugin.json`);
 }
-check(ui.supportURL === claude.supportUrl, 'supportURL differs');
-check(ui.privacyPolicyURL === claude.privacyPolicyUrl, 'privacyPolicyURL differs');
-check(ui.termsOfServiceURL === claude.termsOfServiceUrl, 'termsOfServiceURL differs');
+for (const key of ['supportURL', 'privacyPolicyURL', 'termsOfServiceURL']) {
+  check(/^https:\/\//.test(ui[key] ?? ''), `${key} missing`);
+}
 const servers = Object.values(mcp.mcpServers ?? {});
 check(servers.length === 1, 'mcp.json must declare exactly one server');
 check(servers[0]?.url === Object.values(claudeMcp.mcpServers)[0]?.url, 'MCP URL differs between mcp.json and .mcp.json');

@@ -1,7 +1,7 @@
 {
   "name": "mnfst",
   "displayName": "Manifest X",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Publish websites and apps you build with Claude. Includes free hosting, custom domains, preview links, and analytics.",
   "author": {
     "name": "MNFST OÜ",
@@ -20,10 +20,5 @@
     "analytics",
     "react",
     "html"
-  ],
-  "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://manifestx.dev/docs/ai",
-  "supportUrl": "https://manifestx.dev/support",
-  "privacyPolicyUrl": "https://manifestx.dev/legal/privacy",
-  "termsOfServiceUrl": "https://manifestx.dev/legal/terms"
+  ]
 }

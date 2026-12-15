@@ -108,6 +108,24 @@ and the project folder.
 - **Showcase.** Free projects are public by default, and Manifest may feature
   one on its website. Manifest Pro can make a project private.
 
+## Manifest's own promotion
+
+Manifest adds promotion for its own paid plan and services in these places,
+and nowhere else. Results carry no affiliate links.
+
+- **On hosted pages (free plan):** a small "Made with Manifest" badge in the
+  bottom corner of every page Manifest hosts, linking to manifestx.dev.
+  Manifest Pro removes it.
+- **In tool results and descriptions:** when you ask for something that is
+  part of Manifest Pro (rollback, teammates, private listing, all-time
+  analytics, badge removal), the result says so and, where the app allows
+  checkout, names the upgrade tool. Asking about plans returns what Pro adds.
+  The publish tools' descriptions mention the free-plan badge.
+- **In skills:** `manifest-setup` mentions the badge, and that Pro removes it,
+  on a project's first publish. `manifest-help` offers a build by the Manifest
+  team, a paid service, only when you ask for a person to build or finish your
+  project.
+
 ## What Manifest's tools can do
 
 The assistant uses these only when you ask for the task they serve. Tools that
